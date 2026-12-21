@@ -102,9 +102,16 @@ const Bio: React.FC = () => {
 
 // --- RECENT COMPONENT ---
 
-const RECENT = [
+const RECENT: { date: string; name: string; where: string; note: string; by: string; href?: string }[] = [
+  { date: '12.05.26', name: 'midwest mosh prom', where: 'rosemont, il, during mff', note: 'room party, hosted with dipper and leanie', by: 'frosty' },
+  { date: '10.09-11.26', name: 'pawsessed lagoon', where: 'wisconsin dells, during aquatifur', note: 'vortex fox’s party, on the lineup with ming-yan and bunitsi', by: 'frosty' },
   { date: '10.02.26', name: 'michigan anthro weekend', where: 'grand rapids, mi', note: 'friday night dance', by: 'frosty' },
+  { date: '09.19.26', name: 'bite the curb', where: 'logan blvd skate park, chicago', note: 'furry skate park rave, part 2', by: 'greenline' },
+  { date: '07.25.26', name: 'this is not a dog park', where: 'logan blvd skate park, chicago', note: 'furry skate park rave, part 1', by: 'greenline' },
   { date: '07.17-19.26', name: 'noctfurnal', where: 'carsonville, mi', note: 'my first festival set', by: 'frosty' },
+  { date: '06.19.26', name: 'unity / world', where: 'claddagh ring pub, chicago', note: 'world cup rave, juneteenth weekend', by: 'greenline x hystereo' },
+  { date: '06.05.26', name: 'furry pop-up night', where: 'ms egg roll, chicago', note: 'free all-ages popup, finished the night at montrose beach', by: 'greenline' },
+  { date: '05.07-10.26', name: 'fwa pool toy party', where: 'courtland grand, atlanta', note: 'pooltoy crate on soundcloud', href: 'https://soundcloud.com/frostycurator/sets/pooltoy', by: 'frosty' },
   { date: '05.09.26', name: 'freakend', where: 'atlanta, during fwa', note: 'room party, hosted with ming-yan and bunitsi', by: 'project unknown x greenline' },
   { date: '03.29.26', name: 'season 2 finale', where: 'wiit 88.9 fm + vrchat', note: 'frosty ft. rhubarb on electric violin', by: 'project unknown' },
   { date: '02.2026', name: 'fursquared', where: 'milwaukee, wi', note: '2010s mashup and dariacore at midnight', by: 'frosty' },
@@ -121,7 +128,7 @@ const Recent: React.FC = () => (
             <p className="text-gray-400">{r.where}</p>
           </div>
           <div className="text-sm md:text-base">
-            <p className="text-gray-300">{r.note}</p>
+            <p className="text-gray-300">{r.href ? <a href={r.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 decoration-cyan-500 hover:text-cyan-300">{r.note}</a> : r.note}</p>
             <p className="text-gray-400">/ {r.by}</p>
           </div>
         </li>
@@ -271,6 +278,10 @@ const Flyer: React.FC<FlyerProps> = ({ filename, alt, label, by, fit }) => {
 
 const Flyers: React.FC = () => {
   const flyers = [
+    { filename: "bite_the_curb_sep19.webp", alt: "bite the curb flyer, a purple cat character holding a skateboard", label: "bite the curb, 09.19.26", by: "greenline, art by bunitsi" },
+    { filename: "not_a_dog_park_jul25.webp", alt: "this is not a dog park flyer, a skate park at night with a white cat in front", label: "this is not a dog park, 07.25.26", by: "greenline, photo by lunagrxce" },
+    { filename: "unity_world_jun19.webp", alt: "unity / world flyer, a clear suitcase covered in dj crest stickers", label: "unity / world, 06.19.26", by: "greenline x hystereo, flyer by frosty, stickers by shmammy and ming-yan" },
+    { filename: "furry_popup_jun05.webp", alt: "furry pop-up night flyer, handwritten over a green photo", label: "furry pop-up night, 06.05.26", by: "greenline" },
     { filename: "pu_s2_finale_mar29.webp", alt: "project unknown season 2 finale flyer, pink, with a cat playing electric violin", label: "03.29.26", by: "project unknown, art by bunitsi" },
     { filename: "fursquared_feb2026.webp", alt: "frosty live at fursquared 2026 flyer, frosty sitting outside a castle wall", label: "fursquared 2026", by: "frosty", fit: "object-contain" as const },
     { filename: "pu_moon_dec28.webp", alt: "project unknown flyer, green moon crater", label: "12.28.25", by: "project unknown" },
