@@ -84,7 +84,7 @@ const Bio: React.FC = () => {
 
       <Section title="Trajectory" accentColor="cyan">
         <p className="leading-relaxed text-gray-300 text-sm md:text-base mb-4">
-          i have played for and alongside several chicago collectives including <span className="text-cyan-200">sequence chicago</span>, <span className="text-cyan-200">crash revival</span>, and greenline, and regularly hosted and performed on wiit 88.9 fm through both greenline and project unknown. past venue appearances include zero degree karaoke bar in chinatown, midlane esports in logan square, and primary night club in river north.
+          i have played for and alongside several chicago collectives including <span className="text-cyan-200">surround chicago</span>, <span className="text-cyan-200">crash revival</span>, <span className="text-cyan-200">megapulse</span>, and greenline, and regularly hosted and performed on wiit 88.9 fm through both greenline and project unknown. past venue appearances include zero degree karaoke bar in chinatown, midlane esports in logan square, and primary night club in river north.
         </p>
         <p className="leading-relaxed text-gray-300 text-sm md:text-base">
           in vr and convention spaces, i have dj’d with sunday service spinning society and bytecats, playing room parties and afters at events like furality, mff, fwa, fursquared, anthrocon, and furnal equinox.
