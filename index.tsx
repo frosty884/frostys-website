@@ -102,7 +102,7 @@ const Bio: React.FC = () => {
 
 // --- RECENT COMPONENT ---
 
-const RECENT: { date: string; name: string; where: string; note: string; by: string; href?: string }[] = [
+const RECENT: { date: string; name: string; where: string; note: string; by: string; link?: { href: string; text: string } }[] = [
   { date: '12.05.26', name: 'midwest mosh prom', where: 'rosemont, il, during mff', note: 'room party, hosted with dipper and leanie', by: 'frosty' },
   { date: '10.09-11.26', name: 'pawsessed lagoon', where: 'wisconsin dells, during aquatifur', note: 'vortex fox’s party, on the lineup with ming-yan and bunitsi', by: 'frosty' },
   { date: '10.02.26', name: 'michigan anthro weekend', where: 'grand rapids, mi', note: 'friday night dance', by: 'frosty' },
@@ -111,7 +111,7 @@ const RECENT: { date: string; name: string; where: string; note: string; by: str
   { date: '07.17-19.26', name: 'noctfurnal', where: 'carsonville, mi', note: 'my first festival set', by: 'frosty' },
   { date: '06.19.26', name: 'unity / world', where: 'claddagh ring pub, chicago', note: 'world cup rave, juneteenth weekend', by: 'greenline x hystereo' },
   { date: '06.05.26', name: 'furry pop-up night', where: 'ms egg roll, chicago', note: 'free all-ages popup, finished the night at montrose beach', by: 'greenline' },
-  { date: '05.07-10.26', name: 'fwa pool toy party', where: 'courtland grand, atlanta', note: 'pooltoy crate on soundcloud', href: 'https://soundcloud.com/frostycurator/sets/pooltoy', by: 'frosty' },
+  { date: '05.10.26', name: 'fwa pool toy party', where: 'courtland grand ballroom, atlanta', note: 'official fwa dj set in the vibe lounge', link: { href: 'https://soundcloud.com/frostycurator/sets/pooltoy', text: 'pooltoy crate' }, by: 'frosty' },
   { date: '05.09.26', name: 'freakend', where: 'atlanta, during fwa', note: 'room party, hosted with ming-yan and bunitsi', by: 'project unknown x greenline' },
   { date: '03.29.26', name: 'season 2 finale', where: 'wiit 88.9 fm + vrchat', note: 'frosty ft. rhubarb on electric violin', by: 'project unknown' },
   { date: '02.2026', name: 'fursquared', where: 'milwaukee, wi', note: '2010s mashup and dariacore at midnight', by: 'frosty' },
@@ -128,7 +128,7 @@ const Recent: React.FC = () => (
             <p className="text-gray-400">{r.where}</p>
           </div>
           <div className="text-sm md:text-base">
-            <p className="text-gray-300">{r.href ? <a href={r.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 decoration-cyan-500 hover:text-cyan-300">{r.note}</a> : r.note}</p>
+            <p className="text-gray-300">{r.note}{r.link && <>, <a href={r.link.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 decoration-cyan-500 hover:text-cyan-300">{r.link.text}</a></>}</p>
             <p className="text-gray-400">/ {r.by}</p>
           </div>
         </li>
@@ -412,7 +412,7 @@ function App() {
       </div>
 
       <main className="relative z-10 pb-12">
-        <div className="relative w-full overflow-hidden border-b border-cyan-900/40 group/header">
+        <div className="relative w-full overflow-hidden border-b border-cyan-900/40">
           <div className="absolute inset-0 z-0 bg-black">
             {HEADER_IMAGES.map((img, idx) => (
               <img
@@ -423,26 +423,11 @@ function App() {
               />
             ))}
             <div className="absolute inset-0 bg-black/40 pointer-events-none z-20"></div>
-
-            <button 
-              onClick={prevSlide}
-              className="absolute left-4 top-1/2 -translate-y-1/2 z-30 p-2 text-white/50 hover:text-white bg-black/20 hover:bg-black/60 rounded-full transition-all duration-300 backdrop-blur-sm md:opacity-0 focus-visible:opacity-100 group-hover/header:opacity-100"
-              aria-label="Previous Slide"
-            >
-              <ChevronLeft className="w-8 h-8" />
-            </button>
-            <button 
-              onClick={nextSlide}
-              className="absolute right-4 top-1/2 -translate-y-1/2 z-30 p-2 text-white/50 hover:text-white bg-black/20 hover:bg-black/60 rounded-full transition-all duration-300 backdrop-blur-sm md:opacity-0 focus-visible:opacity-100 group-hover/header:opacity-100"
-              aria-label="Next Slide"
-            >
-              <ChevronRight className="w-8 h-8" />
-            </button>
           </div>
 
           <div className="relative z-30 max-w-5xl mx-auto px-4 py-12 md:py-16">
             <div className="flex flex-col md:flex-row items-center md:items-start justify-between gap-12">
-              <div className="space-y-4 flex flex-col items-center md:items-start w-full md:w-auto">
+              <div className="relative space-y-4 flex flex-col items-center md:items-start w-full md:w-auto">
                 <div className="relative group w-80 h-80 md:w-[30rem] md:h-[30rem] -ml-4 -my-12 md:-my-24">
                    <div className="absolute inset-0 bg-cyan-500/20 blur-2xl opacity-0 group-hover:opacity-40 transition-opacity duration-500 rounded-full"></div>
                    <img 
@@ -461,6 +446,15 @@ function App() {
                     <p>/ greenline: on indefinite hiatus</p>
                     <p>/ wiit 88.9 fm: radio show on hiatus</p>
                   </div>
+                </div>
+                {/* kept in the content layer, in the empty space under the box, so nothing covers the arrows */}
+                <div className="absolute top-full left-1/2 -translate-x-1/2 md:left-0 md:translate-x-0 md:-ml-3 flex">
+                  <button onClick={prevSlide} aria-label="Previous Slide" className="p-3 text-white/40 hover:text-white focus-visible:text-white transition-colors duration-300">
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  <button onClick={nextSlide} aria-label="Next Slide" className="p-3 text-white/40 hover:text-white focus-visible:text-white transition-colors duration-300">
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
                 </div>
               </div>
 
